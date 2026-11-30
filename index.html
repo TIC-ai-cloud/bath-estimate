@@ -7,7 +7,7 @@
 <title>住宅設備見積依頼フォーム</title>
 <meta property="og:title" content="住宅設備見積依頼フォーム">
 <meta property="og:type" content="website">
-<meta property="og:description" content="浴室・キッチン・その他設備の仕様から商社へのLINE見積依頼を作成">
+<meta property="og:description" content="浴室・キッチン・洗面化粧台・その他設備の仕様から商社へのLINE見積依頼を作成">
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#20343b;background:#f2f6f6;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#143c45;color:white;padding:23px max(18px,calc((100vw - 960px)/2));}header h1{font-size:22px;margin:0 0 6px}header p{font-size:13px;opacity:.85;margin:0}.wrap{max-width:960px;margin:20px auto 60px;padding:0 14px}.panel{background:white;border:1px solid #d8e4e6;border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 3px 14px #20343b08}h2{font-size:18px;margin:0 0 16px}h3{font-size:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label,.field-title{font-size:14px;font-weight:700}input,select,textarea{width:100%;font:inherit;color:inherit;padding:11px;border:1px solid #b9cccf;background:#fff;border-radius:9px;min-width:0}textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #5c9fa7;outline-offset:1px}small,.hint{font-size:12px;color:#62777c;line-height:1.6}.choice{display:flex;flex-wrap:wrap;gap:8px}.choice label{border:1px solid #bfd0d2;border-radius:8px;padding:10px 13px;cursor:pointer;background:white}.choice input{width:auto;margin-right:5px;accent-color:#176a73}.layouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.layout{border:2px solid #d3e0e1;border-radius:12px;background:white;padding:10px 5px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;color:inherit;min-width:0}.layout[aria-pressed="true"]{border-color:#166c77;background:#eaf7f8}.floor{width:87px;height:87px;max-width:100%;border:2px solid #657d82;position:relative;background:#fafcfc}.tub{position:absolute;top:5px;bottom:5px;width:32px;background:#add2dd;border:1px solid #598e9b;border-radius:11px}.tub.left{left:5px}.tub.right{right:5px}.door{position:absolute;bottom:-3px;height:6px;width:24px;background:#d78349;border:1px solid #96552b}.door.left{left:6px}.door.right{right:6px}.shower{position:absolute;top:8px;font-size:16px;color:#375a64}.shower.left{left:7px}.shower.right{right:7px}.layout span{font-size:12px;font-weight:700}.muted{font-size:12px;color:#6a7c80}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:#176a73;color:#fff}.btn.secondary{background:#edf3f4;color:#245760;border:1px solid #c8d8da}.btn.danger{background:#fff0ed;color:#953927}.btn:disabled{opacity:.45;cursor:not-allowed}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f9;border:1px solid #d8e5e6;border-radius:10px;padding:18px;line-height:1.8;font-size:14px}.row-title{display:flex;justify-content:space-between;gap:12px;align-items:center}.status{min-height:1.4em;color:#116e63;font-size:13px}details{margin-top:16px;border-top:1px solid #dfebec;padding-top:13px}summary{cursor:pointer;font-weight:700}.hidden{display:none!important}footer{font-size:12px;color:#587077;text-align:center;margin-top:22px}@media(max-width:600px){.panel{padding:16px}.grid{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{margin-top:12px}}
 .door.side-right{bottom:7px;right:-3px;width:6px;height:24px}.door.side-left{bottom:7px;left:-3px;width:6px;height:24px}.floor{margin-bottom:6px}.door-status{padding:10px;background:#fff6e6;border-radius:8px}.layout:focus-visible{outline:3px solid #176a73;outline-offset:2px}
@@ -19,7 +19,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 .equipment-picker .choice label:has(:checked){background:#e6f4f4;border-color:#176a73}
 .equipment-picker{border:0;margin:0;padding:0;min-width:0}
 .equipment-picker legend{font-size:18px;font-weight:700;margin-bottom:14px;padding:0}
-#bath-section,#kitchen-section,#other-section{margin-bottom:16px}
+#bath-section,#kitchen-section,#washbasin-section,#other-section{margin-bottom:16px}
 .spec{margin-top:12px;border:1px solid #d8e4e6;border-radius:9px;padding:0 12px}
 .spec summary{min-height:44px;padding:11px 0;font-weight:700;cursor:pointer}
 .spec .grid{padding:3px 0 12px}
@@ -31,7 +31,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 .stepper button{min-height:44px;padding:0}
 .kitchen-layouts{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
 .kitchen-layouts .layout{justify-content:center;min-height:88px}
-#add-kitchen,#add-other{width:100%}
+#add-kitchen,#add-washbasin,#add-other{width:100%}
 .diagram{display:block;position:relative;width:68px;height:32px;border:1px dashed #a3b9bd;border-radius:4px}
 .diagram::before,.diagram::after{position:absolute;display:block;background:#b6d8dc;border:1px solid #477880;border-radius:2px}
 .shape-i::before,.shape-l::before,.shape-ii::before,.shape-pen::before{content:"";top:3px;left:5px;right:5px;height:7px}
@@ -45,10 +45,18 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 .sink-right::after{content:"コンロ　シンク"}
 .proposal .required-mark{display:none}
 @media(max-width:600px){.equipment-picker .choice label{min-height:44px}.kitchen-layouts{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+[data-installation-floor]{display:contents}
+.shared-floor-status:empty{display:none}
+.cabinet-diagram{height:34px;width:55px;border:2px solid #477880;border-top-width:4px;background:#edf6f6}
+.cabinet-diagram::before,.cabinet-diagram::after{content:"";border-radius:0}
+.cabinet-doors::before,.cabinet-mixed::before{left:50%;top:0;bottom:0;border-width:0 0 0 1px}
+.cabinet-mixed::after,.cabinet-drawers::after{right:0;left:50%;top:50%;border-width:1px 0 0}
+.cabinet-drawers::after{left:0}
+.cabinet-layouts .btn[aria-pressed="true"]{background:#eaf7f8;border-color:#166c77;box-shadow:inset 0 0 0 1px #166c77}
 </style>
 </head>
 <body>
-<header><h1>住宅設備見積依頼フォーム <small style="color:inherit">Ver.0.5</small></h1><p>仕様を選んで、商社へのLINE文章をコピー</p><a class="jump" href="#message-panel">↓ LINE文章・コピーへ</a></header>
+<header><h1>住宅設備見積依頼フォーム <small style="color:inherit">Ver.0.6</small></h1><p>仕様を選んで、商社へのLINE文章をコピー</p><a class="jump" href="#message-panel">↓ LINE文章・コピーへ</a></header>
 <main class="wrap">
 <section class="panel">
   <fieldset class="equipment-picker">
@@ -56,18 +64,36 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
     <div class="choice">
       <label><input type="checkbox" name="equipment" value="bath" checked>ユニットバス</label>
       <label><input type="checkbox" name="equipment" value="kitchen">キッチン</label>
+      <label><input type="checkbox" name="equipment" value="washbasin">洗面化粧台</label>
       <label><input type="checkbox" name="equipment" value="other">その他設備</label>
     </div>
   </fieldset>
   <p id="equipment-hint" class="hint hidden" role="status">見積もりする設備を選択してください。</p>
 </section>
-<section class="panel"><h2>現場情報</h2><div class="grid"><div class="field"><label for="place">市町村・所在地</label><input id="place" placeholder="例：西宮市"></div><div class="field"><label for="client">お客様名・現場名</label><input id="client" placeholder="例：野田様"></div><div class="field"><label for="building">建物</label><select id="building"><option value="">指定なし</option><option>戸建</option><option>マンション</option><option>その他</option></select></div><div class="field"><label for="intro">依頼の種類</label><select id="intro"><option>新規見積</option><option>変更見積</option><option>再見積</option></select></div></div></section>
+<section class="panel"><h2>現場情報</h2><div class="grid"><div class="field"><label for="place">市町村・所在地</label><input id="place" placeholder="例：西宮市"></div><div class="field"><label for="client">お客様名・現場名</label><input id="client" placeholder="例：野田様"></div><div class="field"><label for="building">建物</label><select id="building"><option value="">指定なし</option><option>戸建</option><option>マンション</option><option>その他</option></select></div><div class="field"><label for="intro">依頼の種類</label><select id="intro"><option>新規見積</option><option>変更見積</option><option>再見積</option></select></div>
+<div class="field">
+  <label for="shared-floor">共通設置階</label>
+  <select id="shared-floor">
+    <option value="">指定なし</option>
+    <option>1F</option><option>2F</option><option>3F</option>
+    <option value="other">その他（自由入力）</option>
+  </select>
+</div>
+<div class="field hidden" id="shared-floor-custom">
+  <label for="shared-floor-other">共通設置階（自由入力）</label>
+  <input id="shared-floor-other" placeholder="例：地下1F" disabled>
+</div>
+</div></section>
 <div id="bath-section"><p class="hint"><span class="required-mark">※ 必須</span>の項目は、文章をコピーする前に入力・選択してください。</p><div id="items"></div>
 <button id="add" class="btn secondary" type="button">＋ 浴室プランを追加（2種類目など）</button>
 </div>
 <div class="hidden" id="kitchen-section">
   <div id="kitchen-items"></div>
   <button id="add-kitchen" class="btn secondary" type="button">＋ キッチンプランを追加</button>
+</div>
+<div class="hidden" id="washbasin-section">
+  <div id="washbasin-items"></div>
+  <button id="add-washbasin" class="btn secondary" type="button">＋ 洗面化粧台プランを追加</button>
 </div>
 <div class="hidden" id="other-section">
   <div id="other-items"></div>
@@ -77,10 +103,25 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 <section class="panel" id="message-panel"><div class="row-title"><h2><label for="preview">LINE送信用文章</label></h2><span class="muted">自動更新</span></div><div id="validation-summary" class="validation-summary hidden" role="alert"></div><textarea id="preview" class="preview" rows="12" spellcheck="false" aria-describedby="copy-help"></textarea><p id="copy-help" class="copy-help">文章はここで直接編集できます。手入力後は自動更新を停止します。「自動生成に戻す」で選択内容から作り直せます。コピーできない場合は「全文を選択」を押し、選択した文章を長押ししてコピーしてください。</p><div class="toolbar"><button id="copy" class="btn" type="button">文章をコピー</button><button id="select" class="btn secondary" type="button">全文を選択</button><button id="regenerate" class="btn secondary" type="button">自動生成に戻す</button><button id="reset" class="btn danger" type="button">入力をリセット</button></div><div id="status" class="status" aria-live="polite"></div></section>
 <details class="panel" id="bath-guide"><summary>扉位置の確認資料・対応範囲</summary><p class="hint">2026年11月12日照合。自動入力は配置記号の対応のみです。選択商品の設定・施工可否を保証するものではありません。TOTO・LIXIL以外は未検証のため、自動入力しません。</p><ul><li><a href="https://search.toto.jp/contents/navi/construction/bath/gemba/pdf/text_rimoderugenbatyousa_manual.pdf" target="_blank" rel="noopener noreferrer">TOTO 戸建リモデル現場調査マニュアル</a>：冊子5ページ（A/B/C/D）</li><li><a href="https://www.lixil.co.jp/showroom/before/pdf/bathroom_sheet.pdf" target="_blank" rel="noopener noreferrer">LIXIL 浴室採寸シート</a>：1ページ（RL/RC/LR/LC）</li></ul><p class="hint">図にない配置・入口の移動・特殊仕様は「その他の仕様」に記入し、正式記号を見積先に確認してください。</p></details><footer>この画面では入力内容をサーバーに送信しません。入力の保存機能はありません。使い終わったら「入力をリセット」で消してください（ブラウザが画面を復元する場合があります）。<br>記号は公式資料の配置図と照合済みです。商品・サイズ・ドア種類ごとの対応可否は、見積先に確認してください。</footer>
 </main>
+<template id="installation-floor-tpl">
+<div class="field">
+  <label>設置階</label>
+  <select data-key="floor">
+    <option value="shared">共通設定を使用</option>
+    <option value="">指定なし</option>
+    <option>1F</option><option>2F</option><option>3F</option>
+    <option value="other">その他（自由入力）</option>
+  </select>
+  <small class="shared-floor-status"></small>
+</div>
+<div class="field hidden" data-when="floor=other">
+  <label>設置階（自由入力）</label>
+  <input data-key="floorOther" type="text" placeholder="例：地下1F">
+</div>
+</template>
 <template id="tpl"><section class="panel bath"><div class="row-title"><h2 class="plan-title">浴室プラン</h2><button type="button" class="btn danger remove">削除</button></div><div class="grid">
 <div class="field"><label>見積方法</label><select data-key="mode"><option>通常見積</option><option>商社へ提案依頼</option></select></div>
-<div class="field"><label>設置階</label><select data-key="floor"><option value="">指定なし</option><option>1F</option><option>2F</option><option>3F</option><option value="other">その他（自由入力）</option></select></div>
-<div class="field" data-when="floor=other"><label>設置階（自由入力）</label><input data-key="floorOther" type="text" placeholder=""></div>
+<div data-installation-floor></div>
 <div class="field"><label>工事内容</label><select data-key="work"><option value="">指定なし</option><option>UB → UB</option><option>在来浴室 → UB</option><option>新設</option></select></div>
 <div class="field"><label>浴槽位置の変更可否</label><select data-key="moveTub"><option value="">指定なし</option><option>変更可能</option><option>変更不可</option></select></div>
 <div class="field wide" data-when="mode=商社へ提案依頼"><label>商社への提案内容</label><textarea data-key="proposal" rows="3" placeholder="例：既存有効スペースに入るタイプで提案してください。"></textarea></div>
@@ -111,8 +152,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 <div class="field"><label>メーカー</label><select data-key="maker"><option value="">指定なし</option><option>LIXIL</option><option>クリナップ</option><option>タカラスタンダード</option><option>TOTO</option><option>Panasonic</option><option>トクラス</option><option value="other">その他（自由入力）</option></select></div>
 <div class="field" data-when="maker=other"><label>メーカー（自由入力）</label><input data-key="makerOther" type="text" placeholder=""></div>
 <div class="field"><label>シリーズ・タイプ</label><input data-key="series" type="text" placeholder="例：ラクエラ"></div>
-<div class="field"><label>設置階</label><select data-key="floor"><option value="">指定なし</option><option>1F</option><option>2F</option><option>3F</option><option value="other">その他（自由入力）</option></select></div>
-<div class="field" data-when="floor=other"><label>設置階（自由入力）</label><input data-key="floorOther" type="text" placeholder=""></div>
+<div data-installation-floor></div>
 <div class="field wide"><span class="field-title">キッチン形状</span><div class="layouts kitchen-layouts" role="group" aria-label="キッチン形状" data-diagram="shape"><button class="layout" type="button" data-choice="I型" aria-pressed="false"><span aria-hidden="true" class="diagram shape-i"></span><span>I型</span></button><button class="layout" type="button" data-choice="L型" aria-pressed="false"><span aria-hidden="true" class="diagram shape-l"></span><span>L型</span></button><button class="layout" type="button" data-choice="II型" aria-pressed="false"><span aria-hidden="true" class="diagram shape-ii"></span><span>II型</span></button><button class="layout" type="button" data-choice="ペニンシュラ" aria-pressed="false"><span aria-hidden="true" class="diagram shape-pen"></span><span>ペニンシュラ</span></button><button class="layout" type="button" data-choice="アイランド" aria-pressed="false"><span aria-hidden="true" class="diagram shape-island"></span><span>アイランド</span></button><button class="layout" type="button" data-choice="other" aria-pressed="false"><span aria-hidden="true" class="diagram shape-other"></span><span>その他</span></button><button type="button" class="btn secondary" data-choice="">指定なし</button></div><input type="hidden" data-key="shape"></div>
 <div class="field" data-when="shape=other"><label>形状（自由入力）</label><input data-key="shapeOther" type="text" placeholder=""></div>
 <div class="field"><label>間口（mm）</label><select data-key="width"><option value="">指定なし</option><option>1650</option><option>1800</option><option>1950</option><option>2100</option><option>2250</option><option>2400</option><option>2550</option><option>2700</option><option>2850</option><option>3000</option><option value="other">その他（自由入力）</option></select></div>
@@ -167,6 +207,52 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{overflow-wrap:any
 <div class="field wide"><label>その他の仕様・商社への依頼事項</label><textarea data-key="notes" rows="3" placeholder=""></textarea></div>
 </div>
 </section></template>
+<template id="washbasin-tpl">
+<section class="panel washbasin">
+  <div class="row-title"><h2 class="plan-title">洗面化粧台プラン</h2><button class="btn danger remove" type="button">削除</button></div>
+  <div class="grid">
+    <div class="field">
+      <label>メーカー</label>
+      <select data-key="maker">
+        <option value="">指定なし</option>
+        <option>TOTO</option><option>LIXIL</option><option>Panasonic</option>
+        <option>クリナップ</option><option>タカラスタンダード</option><option>トクラス</option>
+        <option value="other">その他（自由入力）</option>
+      </select>
+    </div>
+    <div class="field hidden" data-when="maker=other"><label>メーカー（自由入力）</label><input data-key="makerOther"></div>
+    <div class="field"><label>商品名・シリーズ</label><input data-key="series" placeholder="例：ピアラ"></div>
+    <div class="field">
+      <label>間口（mm）</label>
+      <select data-key="width">
+        <option value="">指定なし</option>
+        <option>600</option><option>750</option><option>900</option><option>1000</option><option>1200</option>
+        <option value="other">自由寸法</option>
+      </select>
+    </div>
+    <div class="field hidden" data-when="width=other">
+      <label>間口（自由寸法・mm）</label>
+      <input data-key="widthOther" type="number" min="1" step="1" inputmode="numeric">
+    </div>
+    <div class="field wide">
+      <span class="field-title">扉収納</span>
+      <div class="layouts kitchen-layouts cabinet-layouts" role="group" aria-label="扉収納" data-diagram="storage">
+        <button class="layout" type="button" data-choice="開き扉" aria-pressed="false"><span class="diagram cabinet-diagram cabinet-doors" aria-hidden="true"></span><span>開き扉</span></button>
+        <button class="layout" type="button" data-choice="片引出し" aria-pressed="false"><span class="diagram cabinet-diagram cabinet-mixed" aria-hidden="true"></span><span>片引出し</span></button>
+        <button class="layout" type="button" data-choice="フルスライド" aria-pressed="false"><span class="diagram cabinet-diagram cabinet-drawers" aria-hidden="true"></span><span>フルスライド</span></button>
+        <button class="btn secondary" type="button" data-choice="" aria-pressed="true">指定なし</button>
+      </div>
+      <input type="hidden" data-key="storage">
+    </div>
+    <div class="field">
+      <label>ミラーキャビネット</label>
+      <select data-key="mirror"><option value="">指定なし</option><option>一面鏡</option><option>三面鏡</option><option>ミラーなし</option></select>
+    </div>
+    <div data-installation-floor></div>
+    <div class="field wide"><label>その他仕様・備考</label><textarea data-key="notes" rows="3" placeholder="例：スマートポケット付き"></textarea></div>
+  </div>
+</section>
+</template>
 <template id="other-tpl"><section class="panel other"><div class="row-title"><h2 class="plan-title">その他設備</h2><button class="btn danger remove" type="button">削除</button></div>
 <div class="grid">
 <div class="field"><label>設備名</label><input data-key="name" type="text" placeholder="例：洗面化粧台"></div>
@@ -193,6 +279,7 @@ function getMissing(el){const missing=[];for(const [key,label] of Object.entries
 const equipmentTypes = {
   bath: {list: items, title: '浴室プラン', render: bathOutput},
   kitchen: {list: $('kitchen-items'), title: 'キッチンプラン', render: kitchenOutput},
+  washbasin: {list: $('washbasin-items'), title: '洗面化粧台プラン', render: washbasinOutput},
   other: {list: $('other-items'), title: 'その他設備', render: otherOutput}
 };
 const equipmentControls = [...document.querySelectorAll('[name="equipment"]')];
@@ -206,6 +293,8 @@ const cheap = '安価なタイプで提案';
 const linearPositions = ['左シンク・右コンロ', '右シンク・左コンロ'];
 
 function appendPlan(list, node, title) {
+  const floorFields = node.querySelector('[data-installation-floor]');
+  if (floorFields) floorFields.append($('installation-floor-tpl').content.cloneNode(true));
   const renumber = () => [...list.children].forEach((plan,index) => {
     plan.querySelector('.plan-title').textContent = title + ' ' + (index + 1);
     plan.querySelector('.remove').disabled = list.children.length === 1;
@@ -271,7 +360,7 @@ function syncConditionals(node) {
   }
 }
 
-function syncKitchen(node) {
+function syncDiagrams(node) {
   const complex = ['L型', 'II型'].includes(val(node, 'shape'));
   for (const group of node.querySelectorAll('[data-diagram]')) {
     const isSink = group.dataset.diagram === 'sink';
@@ -293,9 +382,8 @@ function readPlan(node) {
   };
 }
 
-function bathOutput(node) {
+function bathOutput(node, floor = '') {
   const read = readPlan(node);
-  const floor = custom(read, 'floor');
   const work = read('work');
   const product = compact([read('maker'), read('series'), custom(read, 'size')]).join('　');
   const layout = layouts.find(option => option.id === read('layout'));
@@ -307,7 +395,7 @@ function bathOutput(node) {
     tub:'浴槽', panel:'壁パネル', counter:'カウンター', vent:'換気設備', reheat:'追い焚き', bar:'手すり・握りバー'
   };
   return [
-    '浴室（UB）' + (floor ? '（' + floor + '）' : '') + (work ? ' ' + work : ''),
+    (floor ? '浴室（' + floor + '）' : '浴室（UB）') + (work ? ' ' + work : ''),
     product,
     labeled('窓', windowText),
     layout ? labeled('ドア位置', resolveDoor(read('maker'), layout).code || '要確認（' + layout.t + '）') : '',
@@ -325,10 +413,9 @@ function feature(label, choice, details) {
     compact([choice ? label + choice : '', ...values]).join(' ');
 }
 
-function kitchenOutput(node) {
+function kitchenOutput(node, floor = '') {
   const read = readPlan(node);
   const choice = key => custom(read,key);
-  const floor = choice('floor');
   const shape = choice('shape');
   const width = widthText(choice('width'));
   const width2 = widthText(choice('width2'));
@@ -359,7 +446,33 @@ function kitchenOutput(node) {
     kp, feature('カップボード',read('cupboard'),[widthText(choice('cupWidth')),read('cupType')]),
     read('notes')
   ]);
-  return floor || details.length ? ['キッチン' + (floor ? '（' + floor + '設置）' : ''), ...details] : [];
+  return individualFloor(node) || details.length ? ['キッチン' + (floor ? '（' + floor + '）' : ''), ...details] : [];
+}
+
+function washbasinOutput(node, floor = '') {
+  const read = readPlan(node);
+  const identity = compact([custom(read, 'maker'), read('series')]).join(' ');
+  const width = widthText(custom(read, 'width'));
+  const product = compact([identity, width]).join(' ');
+  const options = compact([read('mirror'), read('storage')]).join('　');
+  const notes = read('notes');
+  if (!product && !options && !notes && !individualFloor(node)) return [];
+  if (floor) return ['洗面化粧台（' + floor + '）', product, options, notes];
+  if (identity) return [product, options, notes];
+  return ['洗面化粧台', width, options, notes];
+}
+
+function sharedFloor() {
+  const value = $('shared-floor').value;
+  return value === 'other' ? $('shared-floor-other').value.trim() : value;
+}
+
+function individualFloor(node) {
+  return val(node, 'floor') === 'shared' ? '' : custom(readPlan(node), 'floor');
+}
+
+function effectiveFloor(node, commonFloor) {
+  return val(node, 'floor') === 'shared' ? commonFloor : individualFloor(node);
 }
 
 function otherOutput(node) {
@@ -376,9 +489,20 @@ function output() {
   const lines = [$('intro').value];
   const location = compact([$('place').value.trim(), $('client').value.trim()]).join('　');
   lines.push(...compact([location, $('building').value]));
-  for (const [key, {list, render}] of activePlans()) {
-    const plans = [...list.children].map(render).filter(plan => plan.length);
-    plans.forEach(([heading, ...details], index) => {
+  const commonFloor = sharedFloor();
+  const grouped = activePlans().map(([key, {list, render}]) => {
+    const plans = [...list.children].flatMap(node => {
+      const content = render(node);
+      return content.length ? [{node, content, floor: effectiveFloor(node, commonFloor)}] : [];
+    });
+    return {key, render, plans};
+  });
+  const withFloor = grouped.flatMap(({plans}) => plans.filter(({node}) => node.querySelector('[data-key="floor"]')));
+  const sharedHeading = commonFloor && withFloor.length && withFloor.every(plan => plan.floor === commonFloor);
+  if (sharedHeading) lines.push(commonFloor + '設置');
+  for (const {key, render, plans} of grouped) {
+    plans.forEach(({node, content, floor}, index) => {
+      const [heading, ...details] = !sharedHeading && floor ? render(node, floor) : content;
       const number = plans.length > 1 ? '【' + (key === 'other' ? '設備' : 'プラン') + (index + 1) + '】' : '';
       lines.push('', number + '○' + heading, ...compact(details));
     });
@@ -466,6 +590,10 @@ function ready() {
 }
 
 function update() {
+  const showSharedCustom = $('shared-floor').value === 'other';
+  $('shared-floor-custom').classList.toggle('hidden', !showSharedCustom);
+  $('shared-floor-other').disabled = !showSharedCustom;
+  const commonFloor = sharedFloor();
   for (const [key, {list}] of Object.entries(equipmentTypes)) {
     $(key + '-section').classList.toggle('hidden', !selected(key));
     for (const plan of list.children) {
@@ -480,7 +608,9 @@ function update() {
           else control.required = !proposal(plan) && !control.disabled;
         }
       }
-      if (key === 'kitchen') syncKitchen(plan);
+      if (key === 'kitchen' || key === 'washbasin') syncDiagrams(plan);
+      const status = plan.querySelector('.shared-floor-status');
+      if (status) status.textContent = val(plan, 'floor') === 'shared' ? '共通設置階：' + (commonFloor || '指定なし') : '';
     }
   }
   $('bath-guide').classList.toggle('hidden', !selected('bath'));
@@ -492,6 +622,7 @@ function update() {
 
 $('add').onclick = add;
 $('add-kitchen').onclick = () => addEquipment('kitchen');
+$('add-washbasin').onclick = () => addEquipment('washbasin');
 $('add-other').onclick = () => addEquipment('other');
 function fallbackSelect(){const node=$('preview');node.focus({preventScroll:true});node.select();node.setSelectionRange(0,node.value.length);}
 function legacyCopy(){try{fallbackSelect();return document.execCommand('copy');}catch(e){return false;}}
@@ -501,7 +632,7 @@ $('reset').onclick = () => {
   if (!window.confirm('入力をすべて消して最初から作り直しますか？')) return;
   manualOverride = false;
   validationShown = false;
-  for (const id of ['place','client','building','common']) $(id).value = '';
+  for (const id of ['place','client','building','common','shared-floor','shared-floor-other']) $(id).value = '';
   $('intro').value = '新規見積';
   equipmentControls.forEach(control => control.checked = control.value === 'bath');
   for (const {list} of Object.values(equipmentTypes)) list.replaceChildren();
@@ -517,6 +648,7 @@ for (const control of document.querySelectorAll('main > section input, main > se
 function initializePlans() {
   add();
   addEquipment('kitchen');
+  addEquipment('washbasin');
   addEquipment('other');
 }
 initializePlans();
